@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business account onboarding</title>
+<meta name="claude:search" content="A working prototype of business account onboarding with KYB checks, built as a fictional Canadian business banking sign-up. A person picks a demo business, goes through a short single-column flow, and sees whether the account is ready, needs one more document, or needs a specialist. Separate views show what a reviewer sees, a funded-account funnel with simulated A/B traffic, and the decision rules. Clean, warm, sans-serif fintech style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#151614);--ink:light-dark(#1f2328,#ecebe6);--mute:light-dark(#5f6368,#a7a9a3);--line:light-dark(#e4e0d8,#2c2e2a);--field:light-dark(#ffffff,#1d1f1c);--green:light-dark(#2f6b4f,#7cc4a0);--green-ink:light-dark(#ffffff,#10251a);--soft:light-dark(#eef3ef,#1c2621);--amber:light-dark(#8a5a00,#e9b25a);--red:light-dark(#a3261c,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0;letter-spacing:-0.01em}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:48px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--field);cursor:pointer;font-weight:500}
+button.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+button.link{border:0;background:none;padding:0;min-height:44px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+label{display:block;font-weight:500;font-size:15px;margin:16px 0 6px}
+.hint{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--soft);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.demo .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.demo b{font-weight:600;font-size:14px}
+.demo label{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}
+.demo select{min-height:40px;padding:6px 10px;width:auto;max-width:100%}
+.demo .note{flex-basis:100%}
+.demo summary{max-width:1080px;margin:0 auto;cursor:pointer;font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.demo[open] summary{margin-bottom:8px}
+.demo summary::-webkit-details-marker{display:none}
+.demo summary::after{content:"Show";margin-left:auto;font-weight:400;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.demo[open] summary::after{content:"Hide"}
+header{padding:18px max(4vw,16px) 0;border-bottom:1px solid var(--line)}
+header .in{max-width:1080px;margin:0 auto}
+.brand{font-weight:600;font-size:18px}
+.brand span{font-weight:400;color:var(--mute);font-size:14px;margin-left:8px}
+nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;text-decoration:none;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--green)}
+</style>
+<details class="demo" id="demo">
+  <summary>Demo settings</summary>
+  <div class="in">
+    <label for="dVersion">Version
+      <select id="dVersion"><option value="B">B: prefilled from registry</option><option value="A">A: full form</option></select></label>
+    <label for="dScenario">Demo business
+      <select id="dScenario"></select></label>
+    <button id="dReset" style="min-height:40px">Start over</button>
+    <span class="note" id="dNote"></span>
+  </div>
+</details>
+<header>
+  <div class="in">
+    <div class="brand">Business banking<span>Independent product prototype. Fictional businesses only, so please don't enter real personal information.</span></div>
+    <nav aria-label="Views"><a href="#apply" id="nav-apply">Open an account</a><a href="#review" id="nav-review">Reviewer view</a><a href="#measure" id="nav-measure">Product analytics</a><a href="#rules" id="nav-rules">Decision logic</a></nav>
+  </div>
+</header>
+
+<style>
+.flow{max-width:560px;margin:0 auto;padding:36px max(4vw,16px) 64px}
+.stepline{font-size:14px;color:var(--mute);margin-bottom:6px}
+.panel{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,32px)}
+.prog{display:flex;gap:6px;margin:8px 0 28px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--green)}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input{padding-left:44px}
+.full{width:100%;margin-top:16px}
+.center{text-align:center;margin-top:8px}
+.disclose{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14px;color:var(--mute)}
+.disclose svg{flex:none;margin-top:2px}
+.foot{text-align:center;font-size:14px;color:var(--mute);margin-top:16px}
+.flow h1{font-size:clamp(28px,5vw,36px)}
+.flow .lead{color:var(--mute);margin:10px 0 4px;font-size:17px}
+.found{background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:18px;font-size:15px}
+.warn{border-left:3px solid var(--amber);padding:4px 0 4px 12px;margin-top:18px;font-size:15px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.owner{border-top:1px solid var(--line);padding-top:4px;margin-top:14px}
+.owner .grid{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:0 12px}
+.owner .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:0 12px;align-items:end}
+@media(max-width:520px){.row2,.owner .grid{grid-template-columns:minmax(0,1fr)}}
+.actions{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.actions .primary{flex:1 1 200px}
+dl.sum{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:8px 16px;margin:20px 0 0;font-size:15px}
+dl.sum dt{color:var(--mute)}dl.sum dd{margin:0}
+.big{font-size:clamp(30px,6vw,40px);margin:8px 0}
+.big.ok{color:var(--green)}.big.wait{color:var(--amber)}
+.deposit{border-top:1px solid var(--line);margin-top:28px;padding-top:8px}
+</style>
+<main id="view-apply" class="flow" aria-live="polite"></main>
+
+<style>
+.wide{max-width:1080px;margin:0 auto;padding:32px max(4vw,16px) 64px}
+.wide h1{font-size:clamp(26px,4vw,34px)}
+.wide h2{font-size:20px;margin:32px 0 10px}
+.wide p{max-width:70ch}
+.queue button{min-height:44px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 6px;font-weight:400;align-items:center}
+.queue button .note{grid-column:1}
+.queue button[aria-pressed=true]{background:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.tag.ok{background:var(--soft);color:var(--green)}.tag.rev{background:light-dark(#f6e7e5,#2b1d1b);color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ul.reasons{margin:8px 0 0;padding-left:20px}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:20px}
+</style>
+<section id="view-review" class="wide" hidden>
+  <h1>Reviewer view</h1>
+  <p class="note">What the onboarding team sees for each application decided in this browser. The client never sees scores or rule names.</p>
+  <div class="cols">
+    <div><h2>Applications</h2><div class="queue" id="queue"></div></div>
+    <div id="detail"></div>
+  </div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:16px 0}
+.kpi{border-top:2px solid var(--line);padding-top:10px;font-size:15px}
+.kpi b{display:block;font-size:32px;font-weight:600;line-height:1.15}
+.kpi.main{border-color:var(--green)}
+.bars{display:grid;gap:12px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:0 3px 3px 0}
+.bar i.a{background:var(--mute)}.bar i.b{background:var(--green)}
+.bar em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.assume{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 24px}
+.assume label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-weight:400;font-size:14px}
+.assume input{min-height:40px;padding:4px 8px;width:84px}
+.simnote{border-left:3px solid var(--amber);padding-left:12px;margin-top:16px;font-size:15px}
+</style>
+<section id="view-measure" class="wide" hidden>
+  <h1>Does prefilling get more accounts funded?</h1>
+  <p>Primary metric: the share of people who start sign-up and make a first deposit. Every step logs a view and a completion with the session and version; a submit that still needs a document is logged as an attempt, not a completion.</p>
+  <p class="simnote">Simulated traffic. The results below come from assumed step completion rates, not customer data. They show how a real test would be read, not which version is better.</p>
+  <div id="sim"></div>
+  <h2>Assumptions behind the simulation</h2>
+  <div class="assume" id="assume"></div>
+  <div class="actions"><button class="primary" id="runSim" style="flex:0 1 auto">Rerun 2,000 applicants per version</button><button id="reseed">New random seed</button></div>
+  <h2>Sessions in this browser</h2>
+  <div id="real"></div>
+  <h2>Applicants a real test would need</h2>
+  <div id="power"></div>
+  <h2>Events logged</h2>
+  <div class="scroll"><table><thead><tr><th>Event</th><th>When</th><th>Fields</th></tr></thead><tbody>
+    <tr><td>view</td><td>A step is shown</td><td>session, version, step, time</td></tr>
+    <tr><td>complete</td><td>The client moves past a step</td><td>session, version, step, time</td></tr>
+    <tr><td>submit_attempt</td><td>Submit is pressed but a document is still needed</td><td>session, version, step</td></tr>
+    <tr><td>document_requested</td><td>The rules ask for a document</td><td>session, version, reason</td></tr>
+    <tr><td>outcome</td><td>An application is decided</td><td>session, version, outcome, reasons, seconds taken</td></tr>
+    <tr><td>complete (Fund account)</td><td>The first deposit is made</td><td>session, version, seconds from sign-up to funded</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="view-rules" class="wide" hidden>
+  <h1>Ask for a document only when it changes the answer</h1>
+  <p>The rules run in this order. Anything a person needs to judge goes to a reviewer with the reason attached. Everything else either opens on its own or asks for one document.</p>
+  <div class="scroll"><table><thead><tr><th>Check</th><th>What it does</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Ownership roll-up</td><td>Follows company owners through the registry, multiplies percentages along each path and adds paths together. Anyone at 25% or more (unrounded) is a significant owner.</td><td>Circular ownership, a missing record, an unnamed owner, an invalid or incomplete percentage, or two people with the same name and different birth dates goes to a reviewer.</td></tr>
+    <tr><td>Screening</td><td>Every significant owner and every director is compared with the list using name similarity (accents and word order ignored, Cyrillic transliterated) plus date of birth where known. Threshold 85.</td><td>A candidate, or a person without enough identity to screen, goes to a reviewer. A score is a ranking, not a finding.</td></tr>
+    <tr><td>Document check</td><td>Reads legal name, corporation number and directors from the articles and compares them with the application.</td><td>A mismatch goes to a reviewer.</td></tr>
+    <tr><td>Document need</td><td>Version B skips the document when every registry detail was used unchanged.</td><td>Not found or edited details ask for the articles.</td></tr>
+  </tbody></table></div>
+  <h2>Matcher accuracy on the labelled test set</h2>
+  <p>The matcher is a JavaScript port of the Python prototype in beneficial-ownership-sanctions-screening. On its 28 fictional labelled cases the port reaches the same outcome as the Python version on every case and the same score on 163 of 168 case-target pairs (the 5 others are a Chinese-script name against unrelated targets, all far below the threshold).</p>
+  <div class="scroll"><table><thead><tr><th>Threshold</th><th>True matches kept</th><th>False alerts</th><th>Missed</th></tr></thead><tbody id="evalRows"></tbody></table></div>
+  <p class="note">Fictional cases built to be hard, so these numbers describe the test set, not real-world performance. Real use would need licensed list data, review by compliance, and monitoring.</p>
+</section>
+
+<script src="src/data.js"></script>
+<script src="src/kyb.js"></script>
+<script>
+{
+const { SANCTIONS, REGISTRY, articlesFor, SCENARIOS } = window.DATA;
+const K = window.KYB;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- event log ----------
+const KEY = 'kyb-events-v1';
+let events = [];
+try { events = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { events = []; }
+function log(e) { events.push({ ...e, t: Date.now() }); try { localStorage.setItem(KEY, JSON.stringify(events.slice(-2000))); } catch (err) {} }
+const apps = [];   // decided applications this visit, for the reviewer view
+let picked = null;
+
+// Internal step names stay fixed so event history stays comparable.
+const STEPS = { A: ['Business details', 'Owners and directors', 'Documents', 'Review'], B: ['Find your business', 'Confirm owners', 'Review'] };
+const TITLES = { 'Business details': 'Your business', 'Owners and directors': 'Owners', 'Documents': 'Articles of incorporation', 'Review': 'Check and submit', 'Find your business': 'Find your business', 'Confirm owners': 'Owners' };
+let S;
+
+function fresh(variant, scenario) {
+  S = { variant, scenario: scenario || null, step: 0, session: Math.random().toString(36).slice(2, 10), t0: Date.now(),
+    biz: { legalName: '', corp: '', incorporated: '', address: '', directors: '' }, found: null, edited: false,
+    owners: [], docText: '', sampleDoc: '', pendingDoc: null, result: null, funded: null, fundedAt: null, query: '', notFound: '' };
+  if (scenario) applyScenario(scenario);
+  $('dVersion').value = variant;
+  $('dScenario').value = scenario ? scenario.id : '';
+  $('dNote').textContent = scenario ? scenario.note : 'Pick a demo business, or type a number such as ON-1001.';
+  view();
+}
+
+function applyScenario(sc) {
+  const c = sc.corp && REGISTRY[sc.corp];
+  const editedName = c && sc.edit ? c.legalName.replace(' Inc.', ' Incorporated') : null;
+  if (c) S.sampleDoc = articlesFor(sc.corp, editedName ? { legalName: editedName } : {});
+  if (S.variant === 'A') {
+    if (c) {
+      S.biz = { legalName: editedName || c.legalName, corp: sc.corp, incorporated: c.incorporated, address: c.address, directors: c.directors.join(', ') };
+      S.owners = c.owners.map(o => o.type === 'person' ? { kind: 'person', name: o.name, dob: o.dob || '', pct: o.pct } : { kind: 'company', name: o.id, dob: '', pct: o.pct });
+    } else manualSample();
+    S.docText = S.sampleDoc;
+  } else {
+    S.query = c ? c.legalName : 'Lakeshore Cycle Repair';
+  }
+}
+function manualSample() {
+  S.biz = { legalName: 'Lakeshore Cycle Repair Ltd.', corp: 'ON-7010', incorporated: '2024-01-08', address: '300 Lakeshore Rd, Oakville, ON', directors: 'Noor Aziz' };
+  S.owners = [{ kind: 'person', name: 'Noor Aziz', dob: '1993-04', pct: 100 }];
+  S.sampleDoc = ['ARTICLES OF INCORPORATION (SYNTHETIC SAMPLE)', 'Legal name: Lakeshore Cycle Repair Ltd.', 'Corporation number: ON-7010', 'Date of incorporation: 2024-01-08', 'Directors: Noor Aziz'].join('\n');
+}
+
+// ---------- customer flow ----------
+function view() {
+  const steps = STEPS[S.variant];
+  const step = steps[S.step];
+  if (!S.result) log({ session: S.session, variant: S.variant, step, type: 'view' });
+  const head = S.result ? '' : `<p class="stepline">Step ${S.step + 1} of ${steps.length} · ${esc(TITLES[step])}</p>
+    <div class="prog" aria-hidden="true">${steps.map((x, i) => `<i class="${i <= S.step ? 'on' : ''}"></i>`).join('')}</div>`;
+  $('view-apply').innerHTML = `<div class="panel">${head}${S.result ? resultHtml() : stepHtml(step)}</div><p class="foot">Independent product prototype</p>`;
+  bind(step);
+}
+
+function bizFields() {
+  const b = S.biz;
+  return `<label for="f-name">Legal business name</label><input id="f-name" autocomplete="organization" value="${esc(b.legalName)}">
+  <div class="row2"><div><label for="f-corp">Corporation number</label><input id="f-corp" value="${esc(b.corp)}"></div>
+  <div><label for="f-date">Date of incorporation</label><input id="f-date" type="date" value="${esc(b.incorporated)}"></div></div>
+  <label for="f-addr">Registered office address</label><input id="f-addr" value="${esc(b.address)}">
+  <label for="f-dir">Directors<span class="hint">Separate names with commas</span></label><input id="f-dir" value="${esc(b.directors)}">`;
+}
+
+function ownersHtml() {
+  const rows = S.owners.map((o, i) => `<div class="owner">
+    <div class="grid">
+      <div><label for="o-k${i}">Owner ${i + 1}</label><select id="o-k${i}"><option value="person"${o.kind === 'person' ? ' selected' : ''}>A person</option><option value="company"${o.kind === 'company' ? ' selected' : ''}>A company</option></select></div>
+      <div><label for="o-n${i}">${o.kind === 'company' ? 'Corporation number' : 'Full legal name'}</label><input id="o-n${i}" value="${esc(o.name)}"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="o-d${i}">${o.kind === 'company' ? 'Born' : 'Born (year and month)'}</label><input id="o-d${i}" placeholder="YYYY-MM" value="${esc(o.dob)}" ${o.kind === 'company' ? 'disabled' : ''}></div>
+      <div><label for="o-p${i}">Share owned (%)</label><input id="o-p${i}" inputmode="decimal" value="${esc(o.pct)}"></div>
+      <button class="link" id="o-x${i}">Remove</button>
+    </div></div>`).join('');
+  return rows + `<div class="actions" style="margin-top:16px"><button id="addOwner">Add another owner</button></div>`;
+}
+
+function rollUpCurrent() {
+  if (S.variant === 'B' && S.found) return K.rollUpOwnership(S.biz.corp, REGISTRY);
+  const reg = { ...REGISTRY, APPLICANT: { owners: S.owners.filter(o => String(o.name).trim() || +o.pct).map(o => !String(o.name).trim() ? { type: 'unknown', pct: +o.pct || 0, reason: 'owner name missing' } : o.kind === 'company' ? { type: 'company', id: String(o.name).trim(), pct: +o.pct || 0 } : { type: 'person', name: o.name, dob: o.dob || null, pct: +o.pct || 0 }) } };
+  return K.rollUpOwnership('APPLICANT', reg);
+}
+
+function nav(next = 'Continue') {
+  return `<div class="actions"><button class="primary" id="next">${next}</button>${S.step ? '<button id="back">Back</button>' : ''}</div>`;
+}
+
+function docBlock() {
+  return `<label for="f-file">Upload a file<span class="hint">This prototype reads .txt files</span></label><input id="f-file" type="file" accept=".txt,text/plain">
+  <label for="f-doc">Or paste the text</label><textarea id="f-doc" rows="6">${esc(S.docText)}</textarea>
+  <div class="actions" style="margin-top:12px"><button id="sampleDoc">Use the demo document</button></div>`;
+}
+
+function stepHtml(step) {
+  switch (step) {
+    case 'Business details':
+      return `<h1>Tell us about your business</h1><p class="lead">Enter the details exactly as they appear on your articles of incorporation.</p>${bizFields()}${nav()}`;
+    case 'Owners and directors':
+      return `<h1>Who owns your business?</h1><p class="lead">We're required to know everyone who owns 25% or more, including through another company. If a company owns part of yours, add its corporation number.</p>${ownersHtml()}${nav()}`;
+    case 'Documents':
+      return `<h1>Add your articles of incorporation</h1><p class="lead">We use them to confirm your business name, number and directors.</p>${docBlock()}${nav()}`;
+    case 'Find your business': {
+      const shield = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+      const disclose = `<p class="disclose">${shield}<span>This demonstration uses fictional business records. Please don't enter personal information.</span></p>`;
+      if (S.found === null) {
+        return `<h1>Let's find your business.</h1><p class="lead">We'll look up your business details so you don't have to enter everything yourself.</p>
+          <label for="f-lookup">Legal business name<span class="hint">Or your Ontario corporation number</span></label>
+          <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="f-lookup" value="${esc(S.query)}" placeholder="Enter your business name"></div>
+          <button class="primary full" id="lookup">Find my business</button>
+          <p class="center"><button class="link" id="cantFind">I can't find my business</button></p>${S.notFound ? `<p class="warn">We couldn't find "${esc(S.notFound)}". Check the spelling, or choose "I can't find my business".</p>` : ''}${disclose}`;
+      }
+      let body = S.found === false
+        ? `<p class="warn" style="margin-top:12px">No problem. Enter your details and we'll confirm them with one document later.</p>${bizFields()}`
+        : `<p class="found">We found ${esc(S.found.legalName.replace(/\.$/, ''))}. Check these details and change anything that's out of date.</p>${bizFields()}`;
+      return `<h1>${S.found ? 'Is this your business?' : 'Tell us about your business'}</h1>${body}<div class="actions"><button class="primary" id="next">Continue</button><button id="relook">Search again</button></div>`;
+    }
+    case 'Confirm owners': {
+      if (!S.found) return `<h1>Who owns your business?</h1><p class="lead">We're required to know everyone who owns 25% or more. List each owner and their share.</p>${ownersHtml()}${nav()}`;
+      const r = K.rollUpOwnership(S.biz.corp, REGISTRY);
+      const rows = r.people.map(p => `<tr><td>${esc(p.name)}</td><td>${p.pct}%</td></tr>`).join('') || '<tr><td colspan="2">No owners found</td></tr>';
+      return `<h1>Who owns your business?</h1><p class="lead">We're required to know everyone who owns 25% or more, including through another company. Here's what the registry shows.</p>
+        <div class="scroll" style="margin-top:18px"><table><thead><tr><th>Owner</th><th>Share</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${r.issues.length ? `<p class="warn">We couldn't confirm all ownership details from the registry. You can still continue, and a specialist will follow up.</p>` : ''}${nav('That looks right')}`;
+    }
+    case 'Review': {
+      const ask = S.pendingDoc ? `<div class="deposit"><h1 style="font-size:24px">We need one more document</h1><p class="lead">${esc(S.pendingDoc)}</p>${docBlock()}</div>` : '';
+      return `<h1>Check and submit</h1><p class="lead">Make sure everything looks right before you send it.</p>
+        <dl class="sum"><dt>Business</dt><dd>${esc(S.biz.legalName || 'Not entered')}</dd><dt>Corporation number</dt><dd>${esc(S.biz.corp || 'Not entered')}</dd><dt>Directors</dt><dd>${esc(S.biz.directors || 'None entered')}</dd></dl>
+        ${ask}${nav(S.pendingDoc ? 'Submit with document' : 'Submit application')}`;
+    }
+  }
+}
+
+const DOC_WHY = {
+  'Business not found in registry': "We couldn't find your business in the registry, so we need your articles of incorporation to confirm it.",
+  'Client changed registry details': "You updated some details the registry had, so we need your articles of incorporation to confirm the change."
+};
+
+function resultHtml() {
+  const r = S.result;
+  if (r.decision.outcome === 'AUTO_APPROVED') {
+    const dep = S.funded
+      ? `<h2 style="font-size:22px;margin-top:8px">Deposit of $${esc(S.funded)} received</h2><p class="note">Demo only, no money moved. From sign-up to first deposit took ${Math.round((S.fundedAt - S.t0) / 1000)} seconds.</p>`
+      : `<h2 style="font-size:22px;margin-top:8px">Make your first deposit</h2><p class="note">Demo only, no money moves.</p><label for="f-amt">Amount</label><div class="row2" style="align-items:end"><input id="f-amt" inputmode="decimal" value="5000"><button id="fund" class="primary">Deposit</button></div>`;
+    return `<p class="stepline">Application submitted</p><h1 class="big ok">Your account is ready</h1><p class="lead">${esc(S.biz.legalName)} can start banking now.</p>
+      <div class="deposit">${dep}</div><div class="actions"><button id="again">Start another application</button><button class="link" id="toReview">See what the reviewer saw</button></div>`;
+  }
+  return `<p class="stepline">Application submitted</p><h1 class="big wait">We'll need a little more time</h1>
+    <p class="lead">A specialist will check a few details before your account opens. We'll email you when it's done, or if we need anything else.</p>
+    <div class="actions"><button id="again" class="primary">Start another application</button><button class="link" id="toReview">See what the reviewer sees</button></div>`;
+}
+
+function readBiz() {
+  if (!$('f-name')) return;
+  const nb = { legalName: $('f-name').value, corp: $('f-corp').value.trim(), incorporated: $('f-date').value, address: $('f-addr').value, directors: $('f-dir').value };
+  if (S.variant === 'B' && S.found) {
+    const c = REGISTRY[S.biz.corp];
+    S.edited = nb.legalName.trim() !== c.legalName || nb.corp !== S.biz.corp || nb.incorporated !== c.incorporated
+      || nb.address.trim() !== c.address || nb.directors.split(',').map(s => s.trim()).filter(Boolean).join('|') !== c.directors.join('|');
+  }
+  S.biz = nb;
+}
+function readOwners() { S.owners = S.owners.map((o, i) => ({ kind: $('o-k' + i).value, name: $('o-n' + i).value, dob: $('o-d' + i).value, pct: $('o-p' + i).value })); }
+
+function bind(step) {
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('back', () => { readBiz(); if ($('o-k0')) readOwners(); S.step--; S.pendingDoc = null; view(); });
+  on('addOwner', () => { readOwners(); S.owners.push({ kind: 'person', name: '', dob: '', pct: '' }); view(); });
+  S.owners.forEach((o, i) => { on('o-x' + i, () => { readOwners(); S.owners.splice(i, 1); view(); }); const k = $('o-k' + i); if (k) k.addEventListener('change', () => { readOwners(); view(); }); });
+  on('sampleDoc', () => { $('f-doc').value = S.docText = S.sampleDoc || (REGISTRY[S.biz.corp] ? articlesFor(S.biz.corp) : ''); });
+  const file = $('f-file'); if (file) file.addEventListener('change', async () => { const f = file.files[0]; if (f) { S.docText = await f.text(); $('f-doc').value = S.docText; } });
+  const manualEntry = () => {
+    S.found = false; S.notFound = '';
+    if (S.scenario && S.scenario.id === 'manual') manualSample();
+    else { S.biz = { legalName: S.query, corp: '', incorporated: '', address: '', directors: '' }; S.owners = [{ kind: 'person', name: '', dob: '', pct: '' }]; S.sampleDoc = ''; }
+    view();
+  };
+  on('lookup', () => {
+    S.query = $('f-lookup').value.trim();
+    const q = K.normalize(S.query);
+    const id = Object.keys(REGISTRY).find(k => k === S.query.toUpperCase())
+      || (q.length >= 3 && Object.keys(REGISTRY).find(k => K.normalize(REGISTRY[k].legalName).startsWith(q)));
+    if (!id) { S.notFound = S.query || ' '; return view(); }
+    const c = REGISTRY[id], sc = S.scenario;
+    S.found = c; S.notFound = '';
+    const editedName = sc && sc.edit && sc.corp === id ? c.legalName.replace(' Inc.', ' Incorporated') : null;
+    S.biz = { legalName: editedName || c.legalName, corp: id, incorporated: c.incorporated, address: c.address, directors: c.directors.join(', ') };
+    S.sampleDoc = articlesFor(id, editedName ? { legalName: editedName } : {});
+    view();
+  });
+  on('cantFind', manualEntry);
+  on('relook', () => { S.found = null; view(); });
+  on('next', () => {
+    if ($('f-name')) readBiz();
+    if ($('o-k0')) readOwners();
+    if ($('f-doc')) S.docText = $('f-doc').value;
+    if (step === 'Review') return submit();
+    log({ session: S.session, variant: S.variant, step, type: 'complete' });
+    S.step++; view(); window.scrollTo(0, 0);
+  });
+  on('again', () => fresh(S.variant, null));
+  on('toReview', () => { location.hash = '#review'; });
+  on('fund', () => {
+    const amt = parseFloat($('f-amt').value); if (!(amt > 0)) return;
+    S.funded = amt.toLocaleString(); S.fundedAt = Date.now();
+    log({ session: S.session, variant: S.variant, step: 'Fund account', type: 'complete', seconds_to_fund: Math.round((S.fundedAt - S.t0) / 1000) });
+    view();
+  });
+}
+
+// ---------- decision (rules unchanged, in src/kyb.js) ----------
+function submit() {
+  const ownership = rollUpCurrent();
+  const directors = S.biz.directors.split(',').map(s => s.trim()).filter(Boolean);
+  // One entry per identity (name plus date of birth), so two people who share a name stay separate.
+  const people = new Map();
+  ownership.significant.forEach(p => people.set(K.normalize(p.name) + '|' + (p.dob || ''), { name: p.name, dob: p.dob, role: `Owner, ${p.pct}%`, pct: p.pct }));
+  directors.forEach(d => {
+    const n = K.normalize(d);
+    const known = ownership.people.filter(p => K.normalize(p.name) === n);   // every owner by that name, significant or not
+    if (known.length === 1) {
+      const key = n + '|' + (known[0].dob || '');
+      if (people.has(key)) { people.get(key).role += ', director'; return; }
+      people.set(key, { name: d, dob: known[0].dob, role: `Director, owns ${known[0].pct}%`, pct: known[0].pct }); return;
+    }
+    // No owner, or several owners, by that name: screen the director on their own, with no borrowed birth date.
+    people.set(n + '|director', { name: d, dob: null, role: 'Director', pct: null });
+  });
+  const screening = [...people.values()].map(p => ({ person: p, result: K.screen(p, SANCTIONS, 85) }));
+  const registryFound = S.variant === 'B' ? !!S.found : false;
+  const hasDoc = !!S.docText.trim() && (S.variant === 'A' || !!S.pendingDoc);
+  let documentCheck = null;
+  if (hasDoc) documentCheck = K.compareDocument({ legalName: S.biz.legalName, corporationNumber: S.biz.corp, directors }, K.extractDocumentFields(S.docText));
+  const decision = K.decide({ ownership, screening, editedPrefill: S.edited, documentCheck, registryFound: S.variant === 'A' ? false : registryFound });
+  if (decision.outcome === 'DOCUMENT_REQUIRED') {
+    // Never a completion: the client stays on Review until a document is provided.
+    const why = DOC_WHY[decision.reasons[0]] || 'We need your articles of incorporation to confirm your details.';
+    const firstAsk = !S.pendingDoc;
+    S.pendingDoc = firstAsk ? why : 'We still need this before we can continue. ' + why;
+    S.docText = '';
+    log({ session: S.session, variant: S.variant, step: 'Review', type: 'submit_attempt' });
+    if (firstAsk) log({ session: S.session, variant: S.variant, type: 'document_requested', reason: decision.reasons[0] });
+    return view();
+  }
+  const seconds = Math.round((Date.now() - S.t0) / 1000);
+  S.result = { decision, ownership, screening, documentCheck, seconds };
+  apps.unshift({ biz: { ...S.biz }, variant: S.variant, at: new Date(), ...S.result });
+  picked = 0;
+  log({ session: S.session, variant: S.variant, step: 'Review', type: 'complete' });
+  log({ session: S.session, variant: S.variant, type: 'outcome', outcome: decision.outcome, reasons: decision.reasons, seconds });
+  if (decision.outcome === 'AUTO_APPROVED') log({ session: S.session, variant: S.variant, step: 'Fund account', type: 'view' });
+  view(); window.scrollTo(0, 0);
+}
+
+// ---------- reviewer view ----------
+const OUT = { AUTO_APPROVED: ['Opened automatically', 'ok'], MANUAL_REVIEW: ['Needs review', 'rev'] };
+function renderReview() {
+  if (!apps.length) { $('queue').innerHTML = '<p class="empty">No applications yet. Submit one in Open an account.</p>'; $('detail').innerHTML = ''; return; }
+  $('queue').innerHTML = apps.map((a, i) => { const [l, c] = OUT[a.decision.outcome];
+    return `<button data-i="${i}" aria-pressed="${i === picked}"><span>${esc(a.biz.legalName || a.biz.corp)}</span><span class="tag ${c}">${l}</span><span class="note">Version ${a.variant} · ${esc(a.biz.corp)}</span></button>`; }).join('');
+  const a = apps[picked ?? 0];
+  const [l, c] = OUT[a.decision.outcome];
+  const scr = a.screening.map(s => { const top = s.result.hits[0];
+    const res = s.result.status === 'INSUFFICIENT_IDENTITY' ? 'Not enough identity to screen' : top ? `Candidate: ${top.score} vs ${esc(top.targetName)} (fictional list), date of birth ${esc(top.dobEvidence.replace(/_/g, ' '))}` : 'No candidate at 85';
+    return `<tr><td>${esc(s.person.name)}</td><td>${esc(s.person.role)}</td><td>${res}</td></tr>`; }).join('') || '<tr><td colspan="3">Nobody to screen</td></tr>';
+  const own = a.ownership.people.map(p => `<tr><td>${esc(p.name)}</td><td>${p.pct}%</td><td>${esc(p.paths.join(' | '))}</td></tr>`).join('') || '<tr><td colspan="3">No people resolved</td></tr>';
+  const doc = a.documentCheck ? (a.documentCheck.consistent ? 'Articles match the application.' : 'Articles differ on ' + esc(a.documentCheck.mismatches.join(', ')) + '.') : 'No document collected; registry details used unchanged.';
+  $('detail').innerHTML = `<h2>${esc(a.biz.legalName || a.biz.corp)} <span class="tag ${c}">${l}</span></h2>
+    <p class="note">${esc(a.biz.corp)} · Version ${a.variant} · decided in ${a.seconds} s</p>
+    <h2>Reasons</h2><ul class="reasons">${a.decision.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h2>Screening</h2><div class="scroll"><table><thead><tr><th>Person</th><th>Role</th><th>Result</th></tr></thead><tbody>${scr}</tbody></table></div>
+    <h2>Ownership</h2><div class="scroll"><table><thead><tr><th>Person</th><th>Effective share</th><th>Through</th></tr></thead><tbody>${own}</tbody></table></div>
+    <h2>Document</h2><p>${doc}</p>`;
+}
+$('queue').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { picked = +b.dataset.i; renderReview(); } });
+
+// ---------- product analytics ----------
+const ASSUME = {
+  A: [['Business details', 0.86], ['Owners and directors', 0.84], ['Documents', 0.72], ['Review', 0.95]],
+  B: [['Find your business', 0.93], ['Confirm owners', 0.92], ['Review', 0.95]],
+  B_extra: [['Found in registry', 0.80], ['Client edits prefill', 0.10], ['Uploads document when asked', 0.72]],
+  F: [['Makes a first deposit after approval', 0.80]]
+};
+let seed = 7;
+function assumeHtml() {
+  const grp = (title, key) => `<div><b>${title}</b>${ASSUME[key].map(([n, v], i) => `<label for="as-${key}-${i}"><span>${n}</span><input id="as-${key}-${i}" type="number" min="0" max="1" step="0.01" value="${v}"></label>`).join('')}</div>`;
+  $('assume').innerHTML = grp('Version A step completion', 'A') + grp('Version B step completion', 'B') + grp('Version B, other rates', 'B_extra') + grp('Both versions', 'F');
+}
+function readAssume() { for (const key of ['A', 'B', 'B_extra', 'F']) ASSUME[key].forEach((a, i) => { const v = parseFloat($(`as-${key}-${i}`).value); if (v >= 0 && v <= 1) a[1] = v; }); }
+
+function simulate(n = 2000) {
+  readAssume();
+  const rnd = K.mulberry32(seed);
+  const ev = [];
+  let docsAsked = 0;
+  const fund = s => { ev.push({ session: s, step: 'Fund account', type: 'view' }); if (rnd() < ASSUME.F[0][1]) ev.push({ session: s, step: 'Fund account', type: 'complete' }); };
+  for (let i = 0; i < n; i++) {
+    const s = 'a' + i; let ok = true;
+    for (const [step, p] of ASSUME.A) { ev.push({ session: s, step, type: 'view' }); if (rnd() < p) ev.push({ session: s, step, type: 'complete' }); else { ok = false; break; } }
+    if (ok) fund(s);
+  }
+  for (let i = 0; i < n; i++) {
+    const s = 'b' + i;
+    const [[, pFound], [, pEdit], [, pDoc]] = ASSUME.B_extra;
+    const needDoc = rnd() > pFound || rnd() < pEdit;
+    for (const [step, p] of ASSUME.B) {
+      ev.push({ session: s, step, type: 'view' });
+      let pass = rnd() < p;
+      if (pass && step === 'Review' && needDoc) { docsAsked++; pass = rnd() < pDoc; }
+      if (pass) ev.push({ session: s, step, type: 'complete' }); else break;
+      if (step === 'Review') fund(s);
+    }
+  }
+  const fa = K.funnel(ev.filter(e => e.session[0] === 'a'), [...STEPS.A, 'Fund account']);
+  const fb = K.funnel(ev.filter(e => e.session[0] === 'b'), [...STEPS.B, 'Fund account']);
+  return { fa, fb, n, docsAsked };
+}
+
+function renderSim() {
+  const { fa, fb, n, docsAsked } = simulate();
+  const xa = fa[fa.length - 1].completed, xb = fb[fb.length - 1].completed;   // funded
+  const t = K.twoProportionTest(xa, n, xb, n);
+  const sig = t.pValue < 0.05 ? 'significant at the 5% level in this simulation' : 'not significant at the 5% level in this simulation';
+  const pct = x => (x * 100).toFixed(1) + '%';
+  const row = (label, v, cls) => `<div class="bar"><span>${esc(label)}</span><div><i class="${cls}" style="width:${(v * 100).toFixed(1)}%"></i><em>${pct(v)} of starters</em></div></div>`;
+  $('sim').innerHTML = `<div class="kpis">
+      <div class="kpi main">Funded, Version B (simulated)<b>${pct(t.p2)}</b></div>
+      <div class="kpi">Funded, Version A (simulated)<b>${pct(t.p1)}</b></div>
+      <div class="kpi">Difference<b>${(t.diff >= 0 ? '+' : '') + (t.diff * 100).toFixed(1)} pts</b>${t.pValue < 0.001 ? 'p < 0.001' : 'p = ' + t.pValue.toFixed(3)}, ${sig}</div>
+      <div class="kpi">Version B asked for a document<b>${docsAsked.toLocaleString()}</b>of ${n.toLocaleString()} applicants</div></div>
+    <div class="bars">${fa.map(f => row('A: ' + f.step, f.completed / n, 'a')).join('')}${fb.map(f => row('B: ' + f.step, f.completed / n, 'b')).join('')}</div>
+    <div class="legend"><span style="--c:var(--mute)">Version A: full form</span><span style="--c:var(--green)">Version B: prefilled</span></div>`;
+  renderPower(t.p1);
+}
+
+function renderPower(base) {
+  const za = 1.96, zb = 0.8416, lifts = [0.02, 0.03, 0.05];
+  const rows = lifts.map(d => { const p1 = base, p2 = Math.min(0.999, base + d), pb = (p1 + p2) / 2;
+    const nPer = Math.ceil((za * Math.sqrt(2 * pb * (1 - pb)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (d * d));
+    return `<tr><td>+${(d * 100).toFixed(0)} pts</td><td>${(p1 * 100).toFixed(1)}% to ${(p2 * 100).toFixed(1)}%</td><td>${nPer.toLocaleString()}</td></tr>`; }).join('');
+  $('power').innerHTML = `<p>To detect a lift in funded accounts with 80% power and a 5% two-sided test, starting from the Version A rate above:</p>
+    <div class="scroll"><table><thead><tr><th>Lift to detect</th><th>Rate change</th><th>Applicants per version</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderReal() {
+  const real = events.filter(e => e.type === 'view' || e.type === 'complete');
+  const tab = v => K.funnel(real.filter(e => e.variant === v), [...STEPS[v], 'Fund account']).map(x => `<tr><td>${v}</td><td>${esc(x.step)}</td><td>${x.viewed}</td><td>${x.completed}</td></tr>`).join('');
+  const outs = events.filter(e => e.type === 'outcome');
+  $('real').innerHTML = real.length ? `<div class="scroll"><table><thead><tr><th>Version</th><th>Step</th><th>Sessions that saw it</th><th>Completed</th></tr></thead><tbody>${tab('A')}${tab('B')}</tbody></table></div>
+    <p class="note">${outs.length} decided ${outs.length === 1 ? 'application' : 'applications'} in this browser.</p>` : '<p class="empty">No sessions yet. Try Open an account, then come back.</p>';
+}
+
+// ---------- decision logic: matcher evaluation ----------
+const CASES = [
+ ['Marina Velkova','1980-04','T01'],['Марина Велкова',null,'T01'],['Marina Velkva','1980','T01'],['Arun Devkar','1972-11','T02'],['A Devkar',null,'T02'],['Arun Dvkr',null,'T02'],
+ ['Lucia Monteverde','1987-06','T03'],['Monteverde Lucia',null,'T03'],['Luo Jin',null,'T04'],['罗晋',null,'T04'],['Nabeel Farouqi','1965','T05'],['Nabil Farqi',null,'T05'],
+ ['E Sorvino',null,'T06'],['Elena Sorvino','1991-09','T06'],['Marina Velkova','1990-04',null],['Arun Devkar','1972-12',null],['Lucia Monteverde',null,null],['Jin Luo','1995',null],
+ ['Nabil Farouqi','1985',null],['Elena Sorvino','1991-08',null],['Marie Velkov',null,null],['Arun Devar',null,null],['Lucia Montverde','1970',null],['Nabil Farook',null,null],
+ ['Oscar Belen','1982',null],['Nora Whitlock',null,null],['Anya Redwood',null,null],['Thomas Wexford','1990',null]];
+$('evalRows').innerHTML = [70, 80, 85, 90, 95].map(th => { let tp = 0, fp = 0, fn = 0;
+  CASES.forEach(([name, dob, id]) => { const hit = K.screen({ name, dob }, SANCTIONS, th).hits.length > 0; if (id) hit ? tp++ : fn++; else if (hit) fp++; });
+  return `<tr${th === 85 ? ' style="font-weight:600"' : ''}><td>${th}${th === 85 ? ' (used)' : ''}</td><td>${tp} of 14</td><td>${fp} of 14</td><td>${fn}</td></tr>`; }).join('');
+
+// ---------- demo controls and routing ----------
+$('dScenario').innerHTML = '<option value="">Type my own</option>' + SCENARIOS.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+$('dScenario').addEventListener('change', e => { location.hash = '#apply'; fresh(S.variant, SCENARIOS.find(s => s.id === e.target.value)); });
+$('dVersion').addEventListener('change', e => { location.hash = '#apply'; fresh(e.target.value, S.scenario); });
+$('dReset').addEventListener('click', () => { location.hash = '#apply'; fresh(S.variant, S.scenario); });
+
+const VIEWS = ['apply', 'review', 'measure', 'rules'];
+function route() {
+  const h = (location.hash || '#apply').slice(1);
+  const v = VIEWS.includes(h) ? h : 'apply';
+  VIEWS.forEach(x => { $('view-' + x).hidden = x !== v; const a = $('nav-' + x); if (x === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'review') renderReview();
+  if (v === 'measure') { renderReal(); if (!$('sim').innerHTML) renderSim(); }
+}
+window.addEventListener('hashchange', route);
+$('runSim').addEventListener('click', renderSim);
+$('reseed').addEventListener('click', () => { seed = Math.floor(Math.random() * 1e6); renderSim(); });
+
+if (window.matchMedia('(min-width: 700px)').matches) $('demo').open = true;
+assumeHtml();
+fresh('B', SCENARIOS[0]);
+route();
+}
+</script>
+</body>
+</html>

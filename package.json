@@ -1,0 +1,11 @@
+{
+  "name": "kyb-onboarding-prototype",
+  "version": "1.0.0",
+  "description": "Business account onboarding prototype with KYB ownership roll-up, sanctions screening and document routing, on synthetic data",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/kyb.test.js",
+    "build": "node scripts/build.js"
+  },
+  "license": "MIT"
+}

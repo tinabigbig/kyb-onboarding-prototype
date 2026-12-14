@@ -1,0 +1,1349 @@
+{
+"source": "beneficial-ownership-sanctions-screening screening.score() on fixtures.CASES x fixtures.TARGETS",
+"rows": [
+{
+"name": "Marina Velkova",
+"dob": "1980-04",
+"target": "T01",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "compatible_month_or_day"
+},
+{
+"name": "Marina Velkova",
+"dob": "1980-04",
+"target": "T02",
+"score": 36.0,
+"name_score": 56.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1980-04",
+"target": "T03",
+"score": 13.33,
+"name_score": 33.33,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1980-04",
+"target": "T04",
+"score": 47.62,
+"name_score": 47.62,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marina Velkova",
+"dob": "1980-04",
+"target": "T05",
+"score": 30.0,
+"name_score": 50.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1980-04",
+"target": "T06",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Марина Велкова",
+"dob": null,
+"target": "T01",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Марина Велкова",
+"dob": null,
+"target": "T02",
+"score": 56.0,
+"name_score": 56.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Марина Велкова",
+"dob": null,
+"target": "T03",
+"score": 33.33,
+"name_score": 33.33,
+"dob_evidence": "unknown"
+},
+{
+"name": "Марина Велкова",
+"dob": null,
+"target": "T04",
+"score": 47.62,
+"name_score": 47.62,
+"dob_evidence": "unknown"
+},
+{
+"name": "Марина Велкова",
+"dob": null,
+"target": "T05",
+"score": 50.0,
+"name_score": 50.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Марина Велкова",
+"dob": null,
+"target": "T06",
+"score": 37.04,
+"name_score": 37.04,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marina Velkva",
+"dob": "1980",
+"target": "T01",
+"score": 98.3,
+"name_score": 96.3,
+"dob_evidence": "compatible_year"
+},
+{
+"name": "Marina Velkva",
+"dob": "1980",
+"target": "T02",
+"score": 38.33,
+"name_score": 58.33,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkva",
+"dob": "1980",
+"target": "T03",
+"score": 14.48,
+"name_score": 34.48,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkva",
+"dob": "1980",
+"target": "T04",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marina Velkva",
+"dob": "1980",
+"target": "T05",
+"score": 31.85,
+"name_score": 51.85,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkva",
+"dob": "1980",
+"target": "T06",
+"score": 10.77,
+"name_score": 30.77,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-11",
+"target": "T01",
+"score": 36.0,
+"name_score": 56.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-11",
+"target": "T02",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "compatible_month_or_day"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-11",
+"target": "T03",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-11",
+"target": "T04",
+"score": 22.22,
+"name_score": 22.22,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-11",
+"target": "T05",
+"score": 21.67,
+"name_score": 41.67,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-11",
+"target": "T06",
+"score": 5.0,
+"name_score": 25.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "A Devkar",
+"dob": null,
+"target": "T01",
+"score": 45.45,
+"name_score": 45.45,
+"dob_evidence": "unknown"
+},
+{
+"name": "A Devkar",
+"dob": null,
+"target": "T02",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "A Devkar",
+"dob": null,
+"target": "T03",
+"score": 41.67,
+"name_score": 41.67,
+"dob_evidence": "unknown"
+},
+{
+"name": "A Devkar",
+"dob": null,
+"target": "T04",
+"score": 13.33,
+"name_score": 13.33,
+"dob_evidence": "unknown"
+},
+{
+"name": "A Devkar",
+"dob": null,
+"target": "T05",
+"score": 38.1,
+"name_score": 38.1,
+"dob_evidence": "unknown"
+},
+{
+"name": "A Devkar",
+"dob": null,
+"target": "T06",
+"score": 28.57,
+"name_score": 28.57,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Dvkr",
+"dob": null,
+"target": "T01",
+"score": 52.17,
+"name_score": 52.17,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Dvkr",
+"dob": null,
+"target": "T02",
+"score": 90.0,
+"name_score": 90.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Dvkr",
+"dob": null,
+"target": "T03",
+"score": 32.0,
+"name_score": 32.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Dvkr",
+"dob": null,
+"target": "T04",
+"score": 25.0,
+"name_score": 25.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Dvkr",
+"dob": null,
+"target": "T05",
+"score": 36.36,
+"name_score": 36.36,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Dvkr",
+"dob": null,
+"target": "T06",
+"score": 27.27,
+"name_score": 27.27,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": "1987-06",
+"target": "T01",
+"score": 13.33,
+"name_score": 33.33,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Monteverde",
+"dob": "1987-06",
+"target": "T02",
+"score": 21.67,
+"name_score": 41.67,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Monteverde",
+"dob": "1987-06",
+"target": "T03",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "compatible_month_or_day"
+},
+{
+"name": "Lucia Monteverde",
+"dob": "1987-06",
+"target": "T04",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": "1987-06",
+"target": "T05",
+"score": 20.0,
+"name_score": 40.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Monteverde",
+"dob": "1987-06",
+"target": "T06",
+"score": 14.48,
+"name_score": 34.48,
+"dob_evidence": "conflict"
+},
+{
+"name": "Monteverde Lucia",
+"dob": null,
+"target": "T01",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Monteverde Lucia",
+"dob": null,
+"target": "T02",
+"score": 41.67,
+"name_score": 41.67,
+"dob_evidence": "unknown"
+},
+{
+"name": "Monteverde Lucia",
+"dob": null,
+"target": "T03",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Monteverde Lucia",
+"dob": null,
+"target": "T04",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "Monteverde Lucia",
+"dob": null,
+"target": "T05",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Monteverde Lucia",
+"dob": null,
+"target": "T06",
+"score": 34.48,
+"name_score": 34.48,
+"dob_evidence": "unknown"
+},
+{
+"name": "Luo Jin",
+"dob": null,
+"target": "T01",
+"score": 47.62,
+"name_score": 47.62,
+"dob_evidence": "unknown"
+},
+{
+"name": "Luo Jin",
+"dob": null,
+"target": "T02",
+"score": 22.22,
+"name_score": 22.22,
+"dob_evidence": "unknown"
+},
+{
+"name": "Luo Jin",
+"dob": null,
+"target": "T03",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "Luo Jin",
+"dob": null,
+"target": "T04",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Luo Jin",
+"dob": null,
+"target": "T05",
+"score": 30.0,
+"name_score": 30.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Luo Jin",
+"dob": null,
+"target": "T06",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "罗晋",
+"dob": null,
+"target": "T01",
+"score": 47.62,
+"name_score": 47.62,
+"dob_evidence": "unknown"
+},
+{
+"name": "罗晋",
+"dob": null,
+"target": "T02",
+"score": 22.22,
+"name_score": 22.22,
+"dob_evidence": "unknown"
+},
+{
+"name": "罗晋",
+"dob": null,
+"target": "T03",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "罗晋",
+"dob": null,
+"target": "T04",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "罗晋",
+"dob": null,
+"target": "T05",
+"score": 30.0,
+"name_score": 30.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "罗晋",
+"dob": null,
+"target": "T06",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabeel Farouqi",
+"dob": "1965",
+"target": "T01",
+"score": 30.0,
+"name_score": 50.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabeel Farouqi",
+"dob": "1965",
+"target": "T02",
+"score": 20.0,
+"name_score": 40.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabeel Farouqi",
+"dob": "1965",
+"target": "T03",
+"score": 20.0,
+"name_score": 40.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabeel Farouqi",
+"dob": "1965",
+"target": "T04",
+"score": 28.57,
+"name_score": 28.57,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabeel Farouqi",
+"dob": "1965",
+"target": "T05",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "compatible_year"
+},
+{
+"name": "Nabeel Farouqi",
+"dob": "1965",
+"target": "T06",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farqi",
+"dob": null,
+"target": "T01",
+"score": 48.0,
+"name_score": 48.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farqi",
+"dob": null,
+"target": "T02",
+"score": 42.11,
+"name_score": 42.11,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farqi",
+"dob": null,
+"target": "T03",
+"score": 22.22,
+"name_score": 22.22,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farqi",
+"dob": null,
+"target": "T04",
+"score": 33.33,
+"name_score": 33.33,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farqi",
+"dob": null,
+"target": "T05",
+"score": 91.67,
+"name_score": 91.67,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farqi",
+"dob": null,
+"target": "T06",
+"score": 41.67,
+"name_score": 41.67,
+"dob_evidence": "unknown"
+},
+{
+"name": "E Sorvino",
+"dob": null,
+"target": "T01",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "E Sorvino",
+"dob": null,
+"target": "T02",
+"score": 23.53,
+"name_score": 23.53,
+"dob_evidence": "unknown"
+},
+{
+"name": "E Sorvino",
+"dob": null,
+"target": "T03",
+"score": 24.0,
+"name_score": 24.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "E Sorvino",
+"dob": null,
+"target": "T04",
+"score": 37.5,
+"name_score": 37.5,
+"dob_evidence": "unknown"
+},
+{
+"name": "E Sorvino",
+"dob": null,
+"target": "T05",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "E Sorvino",
+"dob": null,
+"target": "T06",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-09",
+"target": "T01",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-09",
+"target": "T02",
+"score": 8.57,
+"name_score": 28.57,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-09",
+"target": "T03",
+"score": 14.48,
+"name_score": 34.48,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-09",
+"target": "T04",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-09",
+"target": "T05",
+"score": 18.46,
+"name_score": 38.46,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-09",
+"target": "T06",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "compatible_month_or_day"
+},
+{
+"name": "Marina Velkova",
+"dob": "1990-04",
+"target": "T01",
+"score": 80.0,
+"name_score": 100.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1990-04",
+"target": "T02",
+"score": 36.0,
+"name_score": 56.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1990-04",
+"target": "T03",
+"score": 13.33,
+"name_score": 33.33,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1990-04",
+"target": "T04",
+"score": 47.62,
+"name_score": 47.62,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marina Velkova",
+"dob": "1990-04",
+"target": "T05",
+"score": 30.0,
+"name_score": 50.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marina Velkova",
+"dob": "1990-04",
+"target": "T06",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-12",
+"target": "T01",
+"score": 36.0,
+"name_score": 56.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-12",
+"target": "T02",
+"score": 80.0,
+"name_score": 100.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-12",
+"target": "T03",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-12",
+"target": "T04",
+"score": 22.22,
+"name_score": 22.22,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-12",
+"target": "T05",
+"score": 21.67,
+"name_score": 41.67,
+"dob_evidence": "conflict"
+},
+{
+"name": "Arun Devkar",
+"dob": "1972-12",
+"target": "T06",
+"score": 5.0,
+"name_score": 25.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Monteverde",
+"dob": null,
+"target": "T01",
+"score": 33.33,
+"name_score": 33.33,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": null,
+"target": "T02",
+"score": 41.67,
+"name_score": 41.67,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": null,
+"target": "T03",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": null,
+"target": "T04",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": null,
+"target": "T05",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Monteverde",
+"dob": null,
+"target": "T06",
+"score": 34.48,
+"name_score": 34.48,
+"dob_evidence": "unknown"
+},
+{
+"name": "Jin Luo",
+"dob": "1995",
+"target": "T01",
+"score": 27.62,
+"name_score": 47.62,
+"dob_evidence": "conflict"
+},
+{
+"name": "Jin Luo",
+"dob": "1995",
+"target": "T02",
+"score": 2.22,
+"name_score": 22.22,
+"dob_evidence": "conflict"
+},
+{
+"name": "Jin Luo",
+"dob": "1995",
+"target": "T03",
+"score": 6.09,
+"name_score": 26.09,
+"dob_evidence": "conflict"
+},
+{
+"name": "Jin Luo",
+"dob": "1995",
+"target": "T04",
+"score": 100,
+"name_score": 100.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Jin Luo",
+"dob": "1995",
+"target": "T05",
+"score": 10.0,
+"name_score": 30.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Jin Luo",
+"dob": "1995",
+"target": "T06",
+"score": 17.5,
+"name_score": 37.5,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farouqi",
+"dob": "1985",
+"target": "T01",
+"score": 24.44,
+"name_score": 44.44,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farouqi",
+"dob": "1985",
+"target": "T02",
+"score": 21.67,
+"name_score": 41.67,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farouqi",
+"dob": "1985",
+"target": "T03",
+"score": 7.59,
+"name_score": 27.59,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farouqi",
+"dob": "1985",
+"target": "T04",
+"score": 30.0,
+"name_score": 30.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farouqi",
+"dob": "1985",
+"target": "T05",
+"score": 80.0,
+"name_score": 100.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farouqi",
+"dob": "1985",
+"target": "T06",
+"score": 18.46,
+"name_score": 38.46,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-08",
+"target": "T01",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-08",
+"target": "T02",
+"score": 8.57,
+"name_score": 28.57,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-08",
+"target": "T03",
+"score": 14.48,
+"name_score": 34.48,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-08",
+"target": "T04",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-08",
+"target": "T05",
+"score": 18.46,
+"name_score": 38.46,
+"dob_evidence": "conflict"
+},
+{
+"name": "Elena Sorvino",
+"dob": "1991-08",
+"target": "T06",
+"score": 80.0,
+"name_score": 100.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Marie Velkov",
+"dob": null,
+"target": "T01",
+"score": 84.62,
+"name_score": 84.62,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marie Velkov",
+"dob": null,
+"target": "T02",
+"score": 43.48,
+"name_score": 43.48,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marie Velkov",
+"dob": null,
+"target": "T03",
+"score": 28.57,
+"name_score": 28.57,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marie Velkov",
+"dob": null,
+"target": "T04",
+"score": 42.11,
+"name_score": 42.11,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marie Velkov",
+"dob": null,
+"target": "T05",
+"score": 46.15,
+"name_score": 46.15,
+"dob_evidence": "unknown"
+},
+{
+"name": "Marie Velkov",
+"dob": null,
+"target": "T06",
+"score": 38.1,
+"name_score": 38.1,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devar",
+"dob": null,
+"target": "T01",
+"score": 58.33,
+"name_score": 58.33,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devar",
+"dob": null,
+"target": "T02",
+"score": 95.24,
+"name_score": 95.24,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devar",
+"dob": null,
+"target": "T03",
+"score": 38.46,
+"name_score": 38.46,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devar",
+"dob": null,
+"target": "T04",
+"score": 23.53,
+"name_score": 23.53,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devar",
+"dob": null,
+"target": "T05",
+"score": 43.48,
+"name_score": 43.48,
+"dob_evidence": "unknown"
+},
+{
+"name": "Arun Devar",
+"dob": null,
+"target": "T06",
+"score": 26.09,
+"name_score": 26.09,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Montverde",
+"dob": "1970",
+"target": "T01",
+"score": 14.48,
+"name_score": 34.48,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Montverde",
+"dob": "1970",
+"target": "T02",
+"score": 14.78,
+"name_score": 34.78,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Montverde",
+"dob": "1970",
+"target": "T03",
+"score": 76.77,
+"name_score": 96.77,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Montverde",
+"dob": "1970",
+"target": "T04",
+"score": 36.36,
+"name_score": 36.36,
+"dob_evidence": "unknown"
+},
+{
+"name": "Lucia Montverde",
+"dob": "1970",
+"target": "T05",
+"score": 21.38,
+"name_score": 41.38,
+"dob_evidence": "conflict"
+},
+{
+"name": "Lucia Montverde",
+"dob": "1970",
+"target": "T06",
+"score": 15.71,
+"name_score": 35.71,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nabil Farook",
+"dob": null,
+"target": "T01",
+"score": 38.46,
+"name_score": 38.46,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farook",
+"dob": null,
+"target": "T02",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farook",
+"dob": null,
+"target": "T03",
+"score": 21.43,
+"name_score": 21.43,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farook",
+"dob": null,
+"target": "T04",
+"score": 31.58,
+"name_score": 31.58,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farook",
+"dob": null,
+"target": "T05",
+"score": 80.0,
+"name_score": 80.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nabil Farook",
+"dob": null,
+"target": "T06",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Oscar Belen",
+"dob": "1982",
+"target": "T01",
+"score": 20.0,
+"name_score": 40.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Oscar Belen",
+"dob": "1982",
+"target": "T02",
+"score": 16.36,
+"name_score": 36.36,
+"dob_evidence": "conflict"
+},
+{
+"name": "Oscar Belen",
+"dob": "1982",
+"target": "T03",
+"score": 17.04,
+"name_score": 37.04,
+"dob_evidence": "conflict"
+},
+{
+"name": "Oscar Belen",
+"dob": "1982",
+"target": "T04",
+"score": 33.33,
+"name_score": 33.33,
+"dob_evidence": "unknown"
+},
+{
+"name": "Oscar Belen",
+"dob": "1982",
+"target": "T05",
+"score": 12.0,
+"name_score": 32.0,
+"dob_evidence": "conflict"
+},
+{
+"name": "Oscar Belen",
+"dob": "1982",
+"target": "T06",
+"score": 38.33,
+"name_score": 58.33,
+"dob_evidence": "conflict"
+},
+{
+"name": "Nora Whitlock",
+"dob": null,
+"target": "T01",
+"score": 37.04,
+"name_score": 37.04,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nora Whitlock",
+"dob": null,
+"target": "T02",
+"score": 28.57,
+"name_score": 28.57,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nora Whitlock",
+"dob": null,
+"target": "T03",
+"score": 20.69,
+"name_score": 20.69,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nora Whitlock",
+"dob": null,
+"target": "T04",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nora Whitlock",
+"dob": null,
+"target": "T05",
+"score": 38.46,
+"name_score": 38.46,
+"dob_evidence": "unknown"
+},
+{
+"name": "Nora Whitlock",
+"dob": null,
+"target": "T06",
+"score": 38.46,
+"name_score": 38.46,
+"dob_evidence": "unknown"
+},
+{
+"name": "Anya Redwood",
+"dob": null,
+"target": "T01",
+"score": 46.15,
+"name_score": 46.15,
+"dob_evidence": "unknown"
+},
+{
+"name": "Anya Redwood",
+"dob": null,
+"target": "T02",
+"score": 34.78,
+"name_score": 34.78,
+"dob_evidence": "unknown"
+},
+{
+"name": "Anya Redwood",
+"dob": null,
+"target": "T03",
+"score": 28.57,
+"name_score": 28.57,
+"dob_evidence": "unknown"
+},
+{
+"name": "Anya Redwood",
+"dob": null,
+"target": "T04",
+"score": 31.58,
+"name_score": 31.58,
+"dob_evidence": "unknown"
+},
+{
+"name": "Anya Redwood",
+"dob": null,
+"target": "T05",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Anya Redwood",
+"dob": null,
+"target": "T06",
+"score": 40.0,
+"name_score": 40.0,
+"dob_evidence": "unknown"
+},
+{
+"name": "Thomas Wexford",
+"dob": "1990",
+"target": "T01",
+"score": 15.71,
+"name_score": 35.71,
+"dob_evidence": "conflict"
+},
+{
+"name": "Thomas Wexford",
+"dob": "1990",
+"target": "T02",
+"score": 16.36,
+"name_score": 36.36,
+"dob_evidence": "conflict"
+},
+{
+"name": "Thomas Wexford",
+"dob": "1990",
+"target": "T03",
+"score": 13.33,
+"name_score": 33.33,
+"dob_evidence": "conflict"
+},
+{
+"name": "Thomas Wexford",
+"dob": "1990",
+"target": "T04",
+"score": 19.05,
+"name_score": 19.05,
+"dob_evidence": "unknown"
+},
+{
+"name": "Thomas Wexford",
+"dob": "1990",
+"target": "T05",
+"score": 9.63,
+"name_score": 29.63,
+"dob_evidence": "conflict"
+},
+{
+"name": "Thomas Wexford",
+"dob": "1990",
+"target": "T06",
+"score": 9.63,
+"name_score": 29.63,
+"dob_evidence": "conflict"
+}
+]
+}
